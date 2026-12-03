@@ -1,0 +1,34 @@
+{% extends 'devices/base.html' %}
+
+{% block title %}Overview{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">NETWORK OPERATIONS</p>
+    <h1>Overview</h1>
+    <p class="subtitle">Monitor your network devices and their current status.</p>
+  </div>
+  <a class="button primary" href="{% url 'device_list' %}">View inventory <span aria-hidden="true">&#8594;</span></a>
+</section>
+
+<section class="metrics" aria-label="Device summary">
+  <article class="metric-card"><span class="metric-label">Total devices</span><strong>{{ total_devices }}</strong><span class="metric-note">Registered in inventory</span></article>
+  <article class="metric-card"><span class="metric-label">Online</span><strong class="good">{{ online_devices }}</strong><span class="metric-note">Devices reporting online</span></article>
+  <article class="metric-card"><span class="metric-label">Offline</span><strong class="bad">{{ offline_devices }}</strong><span class="metric-note">Devices requiring attention</span></article>
+  <article class="metric-card"><span class="metric-label">Locations</span><strong>{{ location_count }}</strong><span class="metric-note">Distinct deployment sites</span></article>
+</section>
+
+<section class="panel">
+  <div class="panel-heading"><div><p class="eyebrow">INVENTORY</p><h2>Recent devices</h2></div><a class="text-link" href="{% url 'device_list' %}">Full inventory <span aria-hidden="true">&#8594;</span></a></div>
+  {% if recent_devices %}
+  <div class="table-scroll"><table><thead><tr><th>Device</th><th>Type</th><th>IP address</th><th>Status</th><th>Location</th></tr></thead>
+    <tbody>{% for device in recent_devices %}<tr>
+      <td><strong>{{ device.device_name }}</strong><small>{{ device.device_id }}</small></td>
+      <td>{{ device.device_type }}</td><td>{{ device.ip_address }}</td>
+      <td><span class="status status-{{ device.status|lower }}">{{ device.status }}</span></td><td>{{ device.location }}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty-state"><h3>No devices yet</h3><p>Add a device in Django Admin to begin monitoring your network.</p><a class="button primary" href="{% url 'admin:devices_device_add' %}">Add device</a></div>{% endif %}
+</section>
+{% endblock %}

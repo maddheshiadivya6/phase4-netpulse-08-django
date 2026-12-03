@@ -1,0 +1,34 @@
+{% extends 'devices/base.html' %}
+
+{% block title %}Device inventory{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">NETWORK OPERATIONS</p>
+    <h1>Device inventory</h1>
+    <p class="subtitle">Search, filter and review registered network devices.</p>
+  </div>
+  <a class="button primary" href="{{ add_device_url }}">+ Add device</a>
+</section>
+
+<section class="panel inventory-panel">
+  <form class="filters" method="get" action="{% url 'device_list' %}">
+    <label class="search-field"><span class="sr-only">Search inventory</span><input type="search" name="q" value="{{ search_query }}" placeholder="Search name, ID, IP or location"></label>
+    <label><span class="sr-only">Filter by device type</span><select name="device_type"><option value="">All types</option>{% for value, label in device_types %}<option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <label><span class="sr-only">Filter by status</span><select name="status"><option value="">All statuses</option>{% for value, label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <button class="button primary" type="submit">Apply filters</button>
+    <a class="button secondary" href="{% url 'device_list' %}">Clear</a>
+  </form>
+  <div class="results-line">{{ devices|length }} device{{ devices|length|pluralize }} found</div>
+  {% if devices %}
+  <div class="table-scroll"><table><thead><tr><th>Device ID</th><th>Name</th><th>Type</th><th>IP address</th><th>Status</th><th>Location</th><th>Created</th></tr></thead>
+    <tbody>{% for device in devices %}<tr>
+      <td><strong>{{ device.device_id }}</strong></td><td>{{ device.device_name }}</td><td>{{ device.device_type }}</td>
+      <td>{{ device.ip_address }}</td><td><span class="status status-{{ device.status|lower }}">{{ device.status }}</span></td>
+      <td>{{ device.location }}</td><td>{{ device.created_at|date:'M j, Y' }}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty-state"><h2>No matching devices</h2><p>Try changing your search or filters, or add a device to the inventory.</p><a class="button secondary" href="{% url 'device_list' %}">Clear filters</a></div>{% endif %}
+</section>
+{% endblock %}

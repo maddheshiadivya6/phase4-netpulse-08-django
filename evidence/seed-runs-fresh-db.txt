@@ -1,0 +1,7 @@
+Fresh isolated SQLite database seed demonstration
+Created: 15
+Already existed: 0
+Current total devices: 15
+Created: 0
+Already existed: 15
+Current total devices: 15
